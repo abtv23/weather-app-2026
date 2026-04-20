@@ -1,0 +1,83 @@
+#video-section {}
+
+.video-background {
+  width: 100%;
+  height: 100vh;
+  margin: 0;
+  object-fit: fill;
+  filter: brightness(70%)
+}
+
+#video-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  margin: auto;
+  display: flex;
+  /* padding: 20px 80px; */
+}
+
+.card {
+  /* border: 1px solid white; */
+  border-radius: 50px;
+  padding: 18px 23px 9px;
+  margin: 10px 20px 5px;
+
+}
+
+.glassmorhism {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 32px 0 rgba(148, 149, 161, 0.37);
+  padding: 18px 23px;
+  margin: 20px 20px;
+}
+
+.right-column-card-wrapper {
+  min-width: 290px;
+  max-width: 320px;
+}
+
+.left-column-card-wrapper {
+  width: 100%;
+}
+
+.welcome-heading {
+  padding: 18px 23px;
+  margin: 20px;
+}
+
+.heding-weather-prediction {}
+
+.navigation-vertical {
+  min-width: 20px;
+  max-width: 50px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 32px 0 rgba(148, 149, 161, 0.37);
+  padding: 18px 23px;
+  margin: 20px 20px;
+}
+
+.temperature-info {
+  font-size: 30px;
+}
+
+.additional-info {
+  display: flex;
+  column-gap: 7px;
+}
+
+.additional-info div {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
