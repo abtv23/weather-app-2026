@@ -1,43 +1,25 @@
-import { fetchWeatherApi } from "openmeteo";
+const HTML_ADDRESS = "https://api.open-meteo.com/v1/forecast"
+const HTML_LOCATION_SEARCH = "https://geocoding-api.open-meteo.com/v1/search"
 
-const params = {
-	latitude: 42.6975,
-	longitude: 23.3241,
-	hourly: ["temperature_2m", "relative_humidity_2m"],
-	past_days: 0,
-	forecast_days: 7,
-};
-const url = "https://api.open-meteo.com/v1/forecast";
-const responses = await fetchWeatherApi(url, params);
 
-// Process first location. Add a for-loop for multiple locations or weather models
-const response = responses[0];
 
-// Attributes for timezone and location
-const latitude = response.latitude();
-const longitude = response.longitude();
-const elevation = response.elevation();
-const utcOffsetSeconds = response.utcOffsetSeconds();
 
-console.log(
-	`\nCoordinates: ${latitude}°N ${longitude}°E`,
-	`\nElevation: ${elevation}m asl`,
-	`\nTimezone difference to GMT+0: ${utcOffsetSeconds}s`,
-);
 
-const hourly = response.hourly()!;
+// function getWeather(lat, lon)
 
-// Note: The order of weather variables in the URL query and the indices below need to match!
-const weatherData = {
-	hourly: {
-		time: Array.from(
-			{ length: (Number(hourly.timeEnd()) - Number(hourly.time())) / hourly.interval() }, 
-			(_ , i) => new Date((Number(hourly.time()) + i * hourly.interval() + utcOffsetSeconds) * 1000)
-		),
-		temperature_2m: hourly.variables(0)!.valuesArray(),
-		relative_humidity_2m: hourly.variables(1)!.valuesArray(),
-	},
-};
 
-// The 'weatherData' object now contains a simple structure, with arrays of datetimes and weather information
-console.log("\nHourly data:\n", weatherData.hourly)
+export default async function getWeather(lat, lon) {
+  const url = HTML_ADDRESS;
+  try {
+    const response = await fetch(url + `?latitude=${lat}&longitude=${lon}` + "&daily=temperature_2m_max,temperature_2m_min,rain_sum,showers_sum,snowfall_sum,weather_code&hourly=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,uv_index,is_day,sunshine_duration&current=temperature_2m,relative_humidity_2m,wind_speed_10m,is_day,apparent_temperature,weather_code,rain,showers,snowfall&minutely_15=temperature_2m,relative_humidity_2m&timezone=GMT&past_days=0&forecast_days=7");
+    if (!response.ok) {
+      throw new Error(`Response status: ${response.status}`);
+    }
+
+    const result = await response.json();
+    console.log(result);
+    return result
+  } catch (error) {
+    console.error(error.message);
+  }
+}

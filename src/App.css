@@ -1,30 +1,70 @@
 #video-section {}
 
+/* Video BG styling */
+
 .video-background {
-  width: 100%;
+  /* width: 100%;
   height: 100vh;
   margin: 0;
-  object-fit: fill;
-  filter: brightness(70%)
+  object-fit: fill; */
+  filter: brightness(70%);
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  object-fit: cover;
 }
 
 #video-overlay {
   position: absolute;
   top: 0;
   left: 0;
-  width: 100%;
+  width: 90%;
+  /* margin: auto; */
   height: 100vh;
   margin: auto;
   display: flex;
+  margin-left: 100px;
   /* padding: 20px 80px; */
 }
 
+
+/* Card styling */
 .card {
   /* border: 1px solid white; */
   border-radius: 50px;
   padding: 18px 23px 9px;
   margin: 10px 20px 5px;
+}
 
+.card-secondary {
+  display: flex;
+  justify-content: space-between;
+}
+
+.card-header.card-secondary-header h3 {
+  font-size: 14px;
+  margin-top: 0px !important;
+  font-weight: 100 !important;
+}
+
+.temperature-info-secondary h3 {
+  font-size: 14px;
+  margin-top: 0px !important;
+  font-weight: 100 !important;
+}
+
+
+
+.card-secondary-right {
+  min-width: 80px;
+  max-width: 120px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  font-size: 28px;
 }
 
 .glassmorhism {
@@ -36,8 +76,46 @@
   box-shadow: 0 8px 32px 0 rgba(148, 149, 161, 0.37);
   padding: 18px 23px;
   margin: 20px 20px;
+  background: rgba(222, 222, 222, 0.283);
+  backdrop-filter: blur(60px);
+  /* fallback for old browsers */
+  -webkit-backdrop-filter: blur(60px);
+  border: none;
+  box-shadow: 0 0 80px rgba(209, 207, 207, 0.3);
+  /* new */
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 0 2px 1px rgba(255, 255, 255, 0.1);
+  position: relative;
+  overflow: hidden;
 }
 
+.glass {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 0 2px 1px rgba(255, 255, 255, 0.1);
+  position: relative;
+  overflow: hidden;
+  padding: 20px;
+  min-width: 280px;
+  max-width: 350px;
+}
+
+/* Main page styling */
 .right-column-card-wrapper {
   min-width: 290px;
   max-width: 320px;
@@ -47,13 +125,53 @@
   width: 100%;
 }
 
+.weather-forecast-badge {
+  padding: 18px 23px;
+  margin: 0px 20px;
+}
+
+.weather-forecast-badge h6 {
+  background-color: rgba(251, 251, 251, 0.249);
+  width: fit-content;
+  padding: 6px 14px;
+  font-weight: 200;
+  border-radius: 50px;
+  margin: 0px 0px
+}
+
 .welcome-heading {
   padding: 18px 23px;
   margin: 20px;
 }
 
-.heding-weather-prediction {}
+.welcome-heading h5 {
+  font-weight: 100;
+  margin-bottom: 0px;
+  font-size: 20px;
+}
 
+.welcome-heading h4 {
+  font-weight: 400;
+  margin-bottom: 0px;
+  font-size: 32px;
+  margin-top: 20px;
+}
+
+.heading-weather-prediction h1 {
+  font-weight: 450;
+  font-size: 45px;
+  margin-bottom: 0px;
+  margin-top: 0px
+}
+
+.heading-weather-prediction h3 {
+  font-weight: 250;
+  font-size: 18px;
+  margin-top: 0px;
+  width: 70%;
+}
+
+/* Navigationleft vertical styling */
 .navigation-vertical {
   min-width: 20px;
   max-width: 50px;
@@ -65,8 +183,17 @@
   box-shadow: 0 8px 32px 0 rgba(148, 149, 161, 0.37);
   padding: 18px 23px;
   margin: 20px 20px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  height: calc(100% - 80px);
+  display: flex;
+  flex-direction: column;
 }
 
+
+/* Cards information manpage styling */
 .temperature-info {
   font-size: 30px;
 }
@@ -80,4 +207,87 @@
   display: flex;
   justify-content: center;
   align-items: center;
+}
+
+/* Menu icons styling */
+
+.menu-icon svg {
+  width: 26px !important;
+  height: 26px !important;
+  margin: 15px 0px;
+  color: white;
+}
+
+.menu-icon {
+  position: relative;
+}
+
+.menu-icon.active:before {
+  content: "";
+  color: white;
+  background-color: white;
+  width: 10px;
+  height: 40px;
+  border-radius: 0 20px 20px 0;
+  position: absolute;
+  top: 15%;
+  left: -24px
+}
+
+
+/* Detailde mainpage card */
+
+.detailed-main-page-card {
+  font-display: flex;
+  flex-direction: row;
+}
+
+.detailed-main-page-card .temperature-row {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 20px;
+}
+
+.temperature-row div {
+  font-size: 23px;
+  font-weight: 200;
+  display: flex;
+  justify-content: center;
+}
+
+.temperature-row svg {
+  width: 27px;
+  height: 27px;
+}
+
+.detailed-main-page-card .weekdays-row {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 20px;
+  font-weight: 100;
+}
+
+.main-city-chart {
+  width: 100%;
+  height: 100%;
+}
+
+/* Search weather page styling */
+
+.search-weather-location-input {
+  width: 800px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 32px 0 rgba(148, 149, 161, 0.37);
+  padding: 10px 20px;
+  font-size: 18px;
+  color: white;
+}
+
+.content-wrapper {
+  margin: 20px 0px 0px 120px
 }
